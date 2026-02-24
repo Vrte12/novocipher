@@ -1,0 +1,12 @@
+{
+  "name": "@novocipher/node",
+  "version": "0.1.0",
+  "description": "NovoCipher Node.js bindings (via WASM)",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "cd ../wasm && wasm-pack build --target nodejs --out-dir ../nodejs/pkg",
+    "test": "node test/cipher.test.js"
+  },
+  "license": "MIT OR Apache-2.0"
+}

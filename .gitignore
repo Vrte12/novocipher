@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.whl
+
+# Rust
+core-rust/target/
+bindings/wasm/target/
+bindings/wasm/pkg/
+tools/cli/target/
+
+# C
+core-c/build/
+*.o
+*.obj
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.a
+
+# Go
+bindings/go/novocipher-go
+
+# Java
+bindings/java/target/
+*.class
+*.jar
+
+# Node
+node_modules/
+bindings/nodejs/pkg/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Generated binaries
+novocipher_output.bin
+
+# OS
+Thumbs.db
+desktop.ini

@@ -1,0 +1,37 @@
+[package]
+name = "novocipher"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT OR Apache-2.0"
+description = "A novel block cipher based on quasigroup operations with CA-driven dynamic palette switching"
+repository = "https://github.com/example/novocipher"
+categories = ["cryptography", "no-std"]
+keywords = ["cipher", "encryption", "cryptography", "quasigroup"]
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+# zeroize for secure memory clearing
+# subtle for constant-time comparisons
+
+[dev-dependencies]
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+
+[[bench]]
+name = "throughput"
+harness = false

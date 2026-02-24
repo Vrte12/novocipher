@@ -1,0 +1,37 @@
+[
+  {
+    "name": "TV1_zero_zero",
+    "key_hex": "00000000000000000000000000000000",
+    "plaintext_hex": "00000000000000000000000000000000",
+    "ciphertext_hex": "42140ab8f4237832eed6e168c4548315",
+    "key_bits": 128
+  },
+  {
+    "name": "TV2_max_max",
+    "key_hex": "ffffffffffffffffffffffffffffffff",
+    "plaintext_hex": "ffffffffffffffffffffffffffffffff",
+    "ciphertext_hex": "2cf9e9e48d37dfb5ebb2a1d41695252d",
+    "key_bits": 128
+  },
+  {
+    "name": "TV3_single_bit_key",
+    "key_hex": "01000000000000000000000000000000",
+    "plaintext_hex": "00000000000000000000000000000000",
+    "ciphertext_hex": "1f5f21c285e425c00e28a6e7c00218c0",
+    "key_bits": 128
+  },
+  {
+    "name": "TV4_incrementing",
+    "key_hex": "0123456789abcdef0123456789abcdef",
+    "plaintext_hex": "00112233445566778899aabbccddeeff",
+    "ciphertext_hex": "3374654fc4f6b6437265b6b8db6d5939",
+    "key_bits": 128
+  },
+  {
+    "name": "TV5_random",
+    "key_hex": "deadbeefcafebabe1234567890abcdef",
+    "plaintext_hex": "fedcba9876543210fedcba9876543210",
+    "ciphertext_hex": "68227a1d685183aade436ece9893dd85",
+    "key_bits": 128
+  }
+]

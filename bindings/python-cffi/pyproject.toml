@@ -1,0 +1,13 @@
+[project]
+name = "novocipher-native"
+version = "0.1.0"
+description = "NovoCipher native bindings via CFFI (C backend)"
+requires-python = ">=3.10"
+dependencies = ["cffi>=1.16"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[build-system]
+requires = ["setuptools", "cffi>=1.16"]
+build-backend = "setuptools.build_meta"

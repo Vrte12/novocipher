@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{claim}{Claim}
+
+\title{NovoCipher: Security Arguments}
+\author{NovoCipher Authors}
+\date{2025}
+
+\begin{document}
+\maketitle
+
+\section{Security Model}
+
+We claim IND-CPA security for NovoCipher under the assumption that
+the NovoCipher Hard Problem (NCHP) is computationally intractable.
+
+\begin{claim}[NCHP]
+Given oracle access to $E_K(\cdot)$ for a random key $K$,
+recovering any quasigroup $Q_i$ from the palette requires
+$\Omega(2^{64})$ queries.
+\end{claim}
+
+\section{Avalanche Property}
+
+\begin{proposition}
+After 4 rounds of NovoCipher, a single-bit change in plaintext
+produces an expected Hamming distance of $64 \pm 6$ bits in the
+ciphertext (empirically verified).
+\end{proposition}
+
+\section{Differential Resistance}
+
+\begin{claim}
+The maximum differential probability through one round of QSub
+with a random Latin square of order 256 is at most $\frac{1}{128}$.
+Over 16 rounds, the maximum differential trail probability is
+bounded by $\left(\frac{1}{128}\right)^{8} \approx 2^{-56}$.
+\end{claim}
+
+\textbf{Note:} This is a heuristic argument, not a formal proof.
+Peer review and further analysis are needed.
+
+\section{Open Problems}
+
+\begin{enumerate}
+\item Formal reduction of NCHP to Latin Square Completion.
+\item Tight bounds on the number of rounds needed for full diffusion.
+\item Analysis of CA mixing time for quasigroup selection.
+\end{enumerate}
+
+\end{document}

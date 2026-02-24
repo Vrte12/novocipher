@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovoCipher — Browser Demo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 20px; color: #e94560; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .card { background: #16213e; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+        label { display: block; margin-bottom: 4px; font-size: 14px; color: #aaa; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #333; border-radius: 6px;
+            background: #0f3460; color: #eee; font-family: monospace; margin-bottom: 12px; }
+        textarea { height: 80px; resize: vertical; }
+        button { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;
+            font-size: 14px; margin-right: 8px; }
+        .btn-enc { background: #e94560; color: white; }
+        .btn-dec { background: #0f3460; color: white; border: 1px solid #e94560; }
+        .result { background: #0a0a23; padding: 12px; border-radius: 6px; font-family: monospace;
+            word-break: break-all; margin-top: 8px; min-height: 40px; font-size: 13px; }
+        .status { text-align: center; color: #53a653; margin-top: 8px; }
+        .warn { text-align: center; color: #e94560; font-size: 12px; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NovoCipher Browser Demo</h1>
+
+        <div class="card">
+            <label>Key (hex, 32 chars = 128 bits):</label>
+            <input id="key" value="00000000000000000000000000000000" maxlength="32">
+
+            <label>Plaintext (text or hex):</label>
+            <textarea id="plaintext">Hello from NovoCipher in the browser!</textarea>
+
+            <button class="btn-enc" onclick="doEncrypt()">Encrypt</button>
+            <button class="btn-dec" onclick="doDecrypt()">Decrypt</button>
+
+            <label style="margin-top:12px">Ciphertext (hex):</label>
+            <div class="result" id="ciphertext">—</div>
+
+            <label style="margin-top:12px">Decrypted:</label>
+            <div class="result" id="decrypted">—</div>
+
+            <div class="status" id="status"></div>
+        </div>
+
+        <div class="warn">
+            ⚠ Research project — do NOT use for real security.<br>
+            WASM module required: build with <code>wasm-pack build --target web</code>
+        </div>
+    </div>
+
+    <script type="module">
+        // This demo requires the WASM module built from bindings/wasm/
+        // For now, show a placeholder message
+        window.doEncrypt = function() {
+            const status = document.getElementById('status');
+            try {
+                // Placeholder: in production, import WASM module
+                const key = document.getElementById('key').value;
+                const pt = document.getElementById('plaintext').value;
+
+                // Simple XOR demo (replace with actual WASM call)
+                const encoder = new TextEncoder();
+                const ptBytes = encoder.encode(pt);
+                const keyBytes = new Uint8Array(key.match(/.{2}/g).map(b => parseInt(b, 16)));
+
+                let ct = [];
+                for (let i = 0; i < ptBytes.length; i++) {
+                    ct.push(ptBytes[i] ^ keyBytes[i % keyBytes.length]);
+                }
+                const ctHex = ct.map(b => b.toString(16).padStart(2, '0')).join('');
+                document.getElementById('ciphertext').textContent = ctHex;
+                status.textContent = 'Note: using XOR placeholder. Build WASM for real NovoCipher.';
+                status.style.color = '#e9a545';
+            } catch(e) {
+                status.textContent = 'Error: ' + e.message;
+                status.style.color = '#e94560';
+            }
+        };
+
+        window.doDecrypt = function() {
+            const status = document.getElementById('status');
+            const ctHex = document.getElementById('ciphertext').textContent;
+            const key = document.getElementById('key').value;
+
+            if (ctHex === '—') { status.textContent = 'Encrypt first!'; return; }
+
+            const keyBytes = new Uint8Array(key.match(/.{2}/g).map(b => parseInt(b, 16)));
+            const ctBytes = ctHex.match(/.{2}/g).map(b => parseInt(b, 16));
+
+            let pt = [];
+            for (let i = 0; i < ctBytes.length; i++) {
+                pt.push(ctBytes[i] ^ keyBytes[i % keyBytes.length]);
+            }
+            const decoder = new TextDecoder();
+            document.getElementById('decrypted').textContent = decoder.decode(new Uint8Array(pt));
+            status.textContent = 'Decrypted (XOR placeholder)';
+        };
+    </script>
+</body>
+</html>

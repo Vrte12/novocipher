@@ -1,0 +1,29 @@
+# docker/docker-compose.yml
+version: "3.9"
+services:
+  test-all:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: python-tester
+    command: pytest -v --tb=short
+
+  benchmark:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: rust-builder
+    command: cargo bench
+    volumes:
+      - ./benchmark-results:/results
+
+  fuzz:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.fuzz
+    command: cargo fuzz run fuzz_roundtrip -- -max_total_time=3600
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 4G

@@ -1,0 +1,67 @@
+site_name: NovoCipher Documentation
+site_description: A novel block cipher based on quasigroup operations
+site_url: https://novocipher.example.com
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: installation.md
+    - Quick Start: getting-started.md
+  - Algorithm:
+    - Overview: algorithm/overview.md
+    - Mathematical Foundation: algorithm/math-foundation.md
+    - Round Function: algorithm/round-function.md
+    - Key Schedule: algorithm/key-schedule.md
+  - API Reference:
+    - Python: api-reference/python.md
+    - C: api-reference/c.md
+    - Rust: api-reference/rust.md
+    - WASM: api-reference/wasm.md
+  - Security:
+    - Threat Model: security/threat-model.md
+    - Cryptanalysis: security/cryptanalysis.md
+    - Side Channels: security/side-channels.md
+  - Performance:
+    - Benchmarks: performance/benchmarks.md
+    - Optimization: performance/optimization.md
+  - Contributing: contributing.md
+  - FAQ: faq.md
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

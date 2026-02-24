@@ -1,0 +1,4 @@
+* @novocipher-maintainers
+reference/ @python-maintainer
+core-c/ @c-maintainer
+core-rust/ @rust-maintainer

@@ -1,0 +1,42 @@
+# .github/workflows/fuzz.yml
+name: Fuzzing
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'  # Каждый понедельник в 2:00 UTC
+  workflow_dispatch:
+
+jobs:
+  rust-fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz
+      - name: Fuzz encrypt roundtrip (10 min)
+        run: |
+          cd core-rust
+          cargo fuzz run fuzz_roundtrip -- -max_total_time=600
+      - name: Upload crash artifacts
+        if: failure()
+        uses: actions/upload-artifact@v3
+        with:
+          name: fuzz-crashes
+          path: core-rust/fuzz/artifacts/
+
+  c-fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with AFL++
+        run: |
+          sudo apt-get install -y afl++
+          cd core-c
+          CC=afl-gcc cmake -DENABLE_FUZZING=ON -B build
+          cmake --build build
+      - name: Run AFL++ (10 min)
+        run: |
+          timeout 600 afl-fuzz -i core-c/fuzz/seeds \
+            -o core-c/fuzz/findings \
+            -- core-c/build/fuzz_encrypt @@

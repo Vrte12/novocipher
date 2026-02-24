@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <style>
+    text { font-family: monospace; font-size: 14px; fill: #333; }
+    rect.box { fill: #e8f0fe; stroke: #4285f4; stroke-width: 2; rx: 8; }
+    rect.head { fill: #4285f4; stroke: #4285f4; stroke-width: 2; rx: 8; }
+    text.head { fill: white; font-weight: bold; }
+    line { stroke: #666; stroke-width: 2; }
+    polygon { fill: #666; }
+  </style>
+
+  <!-- Title -->
+  <rect class="head" x="100" y="10" width="200" height="35"/>
+  <text class="head" x="135" y="33">Round Function</text>
+
+  <!-- Input -->
+  <text x="140" y="75">State (16 bytes)</text>
+  <line x1="200" y1="82" x2="200" y2="100"/>
+  <polygon points="195,100 205,100 200,110"/>
+
+  <!-- QSub -->
+  <rect class="box" x="80" y="115" width="240" height="45"/>
+  <text x="115" y="133">1. QSub</text>
+  <text x="115" y="150" style="font-size:11px">Quasigroup substitution (CA-selected)</text>
+  <line x1="200" y1="160" x2="200" y2="180"/>
+  <polygon points="195,180 205,180 200,190"/>
+
+  <!-- ShiftRows -->
+  <rect class="box" x="80" y="195" width="240" height="45"/>
+  <text x="115" y="213">2. ShiftRows</text>
+  <text x="115" y="230" style="font-size:11px">Byte permutation (same as AES)</text>
+  <line x1="200" y1="240" x2="200" y2="260"/>
+  <polygon points="195,260 205,260 200,270"/>
+
+  <!-- MixColumns -->
+  <rect class="box" x="80" y="275" width="240" height="45"/>
+  <text x="115" y="293">3. MixColumns</text>
+  <text x="115" y="310" style="font-size:11px">MDS matrix over GF(2^8)</text>
+  <line x1="200" y1="320" x2="200" y2="340"/>
+  <polygon points="195,340 205,340 200,350"/>
+
+  <!-- AddRoundKey -->
+  <rect class="box" x="80" y="355" width="240" height="45"/>
+  <text x="115" y="373">4. AddRoundKey</text>
+  <text x="115" y="390" style="font-size:11px">XOR with round key</text>
+  <line x1="200" y1="400" x2="200" y2="420"/>
+  <polygon points="195,420 205,420 200,430"/>
+
+  <!-- CA Step -->
+  <rect class="box" x="80" y="435" width="240" height="35"/>
+  <text x="115" y="458">5. CA Step (evolve)</text>
+
+  <!-- Output -->
+  <line x1="200" y1="470" x2="200" y2="490"/>
+  <text x="130" y="500">Next round state</text>
+</svg>
