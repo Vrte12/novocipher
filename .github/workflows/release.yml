@@ -32,7 +32,7 @@ jobs:
           cd tools/cli
           cargo build --release --target ${{ matrix.target }}
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
           name: novocipher-cli-${{ matrix.target }}
           path: target/${{ matrix.target }}/release/novocipher-cli*

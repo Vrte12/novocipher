@@ -20,7 +20,7 @@ jobs:
           cargo fuzz run fuzz_roundtrip -- -max_total_time=600
       - name: Upload crash artifacts
         if: failure()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
           name: fuzz-crashes
           path: core-rust/fuzz/artifacts/
